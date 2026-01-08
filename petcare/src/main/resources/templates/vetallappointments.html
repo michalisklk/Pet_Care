@@ -9,28 +9,31 @@
 <h1 th:text="'Όλα τα ραντεβού για ' + ${vet.fullName}"></h1>
 <p th:text="'Vet ID: ' + ${vet.id}"></p>
 
-<div th:if="${#lists.isEmpty(allAppointments)}">
+<div th:if="${#lists.isEmpty(appointments)}">
     <p>Δεν υπάρχουν ραντεβού.</p>
 </div>
 
-<p>
+<div style="margin: 12px 0;">
     <a th:href="@{/vet/appointments}">
-
-    <button type="button">Δες μόνο Pending</button>
+        <button type="button">Δες μόνο Pending ραντεβού</button>
     </a>
-</p>
 
+    <a th:href="@{/vet/appointments/confirmed}">
+        <button type="button">Confirmed ραντεβού</button>
+    </a>
 
-<div style="margin-top: 12px;">
-    <form th:action="@{/logout}" method="post">
-        <button type="submit">Logout</button>
-    </form>
+    <a th:href="@{/vet/appointments/cancelled}">
+        <button type="button">Cancelled ραντεβού</button>
+    </a>
 
-    <button type="button"> Logout</button>
+    <a th:href="@{/vet/appointments/completed}">
+        <button type="button">Completed ραντεβού</button>
     </a>
 </div>
 
-<table border="1" th:if="${!#lists.isEmpty(allAppointments)}">
+
+
+<table border="1" th:if="${!#lists.isEmpty(appointments)}">
     <thead>
     <tr>
         <th>ID</th>
@@ -45,7 +48,7 @@
     </thead>
 
     <tbody>
-    <tr th:each="a : ${allAppointments}">
+    <tr th:each="a : ${appointments}">
         <td th:text="${a.id}"></td>
         <td th:text="${a.owner.fullName} + ' (ID: ' + ${a.owner.id} + ')'"></td>
         <td th:text="${a.pet.name} + ' (ID: ' + ${a.pet.id} + ')'"></td>
@@ -57,6 +60,12 @@
     </tr>
     </tbody>
 </table>
+
+<div style="margin-top: 12px;">
+    <form th:action="@{/logout}" method="post">
+        <button type="submit">Logout</button>
+    </form>
+</div>
 
 </body>
 </html>
