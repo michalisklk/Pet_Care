@@ -2,18 +2,14 @@ spring:
   application:
     name: PetCare
 
-
   datasource:
-    # H2 database - κρατάει δεδομένα στον φάκελο LOCAL_DATA
     url: jdbc:h2:file:./LOCAL_DATA/h2/app;DB_CLOSE_DELAY=-1;DATABASE_TO_LOWER=TRUE
-    username: sa
-    password: changeme
+    username: ${DB_USERNAME:sa}
+    password: ${DB_PASSWORD:changeme}
     driver-class-name: org.h2.Driver
 
   jpa:
     hibernate:
-      # κάθε φορά που τρέχουμε την εφαρμογή,
-      # φτιάχνει ξανά τους πίνακες και στο τέλος τους σβήνει.
       ddl-auto: create-drop
     open-in-view: false
     properties:
@@ -24,34 +20,20 @@ spring:
   h2:
     console:
       enabled: true
-      # βλέπουμε τη βάση στον browser 
       path: /h2-console
-
-# Εξωτερικές υπηρεσίες (black box)
-# Η PetCare τις καλεί μέσω HTTP
 
 external:
   sms-service:
-    # URL της εξωτερικής υπηρεσίας SMS (PetCare Notification Service)
-    # Η PetCare ΔΕΝ ξέρει την υλοποίηση, μόνο αυτό το endpoint.
-    url: http://localhost:8081/api/v1/sms
+    url: ${SMS_SERVICE_URL:http://localhost:8081/api/v1/sms}
 
   phone-service:
-    # Base URL για έλεγχο/κανονικοποίηση τηλεφώνου (E.164)
-    # GET {url}/{phone}/validations
-    url: http://localhost:8081/api/v1/phone-numbers
+    url: ${PHONE_SERVICE_URL:http://localhost:8081/api/v1/phone-numbers}
 
   vaccines-service:
-    # Base URL για mock λίστα τυπικών εμβολίων ανά είδος ζώου
-    # GET {url}/{species}
-    url: http://localhost:8081/api/v1/vaccines
-
-
-
-
+    url: ${VACCINES_SERVICE_URL:http://localhost:8081/api/v1/vaccines}
 
 security:
   jwt:
     issuer: petcare
-    secret: "password_changeme_secret_key_FF1234567890"
+    secret: ${JWT_SECRET:}
     expiration-minutes: 120
