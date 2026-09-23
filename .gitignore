@@ -1,8 +1,20 @@
-# Default ignored files
-
-/shelf/
-/workspace.xml
-
-# IDE settings
+# IDE
 .idea/
-petcare/target
+*.iml
+
+# Maven
+**/target/
+
+# Local databases
+LOCAL_DATA/
+**/LOCAL_DATA/
+*.mv.db
+*.trace.db
+
+# Environment / secrets
+.env
+.env.*
+
+# OS files
+.DS_Store
+Thumbs.db
