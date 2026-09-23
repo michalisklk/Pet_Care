@@ -23,6 +23,6 @@ springdoc:
 # Αν ΔΕΝ υπάρχουν app-id/app-secret πάει Mock
 # Αν υπάρχουν πάει Routee και στέλνει πραγματικό SMS
 routee:
-  app-id: REMOVED
-  app-secret: REMOVED
-  sender: REMOVED
+  app-id: ${ROUTEE_APP_ID:}
+  app-secret: ${ROUTEE_APP_SECRET:}
+  sender: ${ROUTEE_SENDER:}
